@@ -25,9 +25,12 @@ jobs:
 
       - name: Parse Action and Validate
         id: parse_action
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
-          # Split by colon, grab second part, trim spaces
-          TITLE_ACTION=$(echo "${{ github.event.issue.title }}" | cut -d':' -f2 | xargs)
+          # Split by colon, grab second part, trim spaces. The title is read from
+          # the environment so a title can never become part of the script text.
+          TITLE_ACTION=$(printf '%s' "$ISSUE_TITLE" | cut -d':' -f2 | xargs)
           echo "Requested action: $TITLE_ACTION"
           
           # Whitelist validation
